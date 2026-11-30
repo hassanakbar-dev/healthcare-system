@@ -14,6 +14,15 @@ import Booking from './pages/Booking';
 import DepartmentDetail from './pages/DepartmentDetail';
 import AdminDashboard from './pages/AdminDashboard';
 
+// Protected Route Component to prevent unauthorized access
+const ProtectedRoute = ({ children }) => {
+  const user = localStorage.getItem('user');
+  if (!user) {
+    // If not logged in, redirect to login page
+    return <Navigate to="/auth" replace />;
+  }
+  return children;
+};
 
 function App() {
   return (
@@ -32,7 +41,14 @@ function App() {
           <Route path="/booking" element={<Booking />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/auth" element={<Auth />} />
-          <Route path="/admin" element={<AdminDashboard />} />
+          <Route 
+            path="/admin" 
+            element={
+              <ProtectedRoute>
+                <AdminDashboard />
+              </ProtectedRoute>
+            } 
+          />
           
           {/* Handle wrong URLs like /dashboard by redirecting to /admin */}
           <Route path="/dashboard" element={<Navigate to="/admin" replace />} />

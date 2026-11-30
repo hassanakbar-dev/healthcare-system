@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle, Shield, FileText, Code, Users, Activity, BarChart, FileCheck, Globe, DollarSign, Star, HeartPulse, Brain, Bone, Baby, Syringe, Stethoscope, Eye, Phone, PlayCircle, Mail, Plus, Minus, Smartphone, Check, Quote, Play, Calendar, Clock } from 'lucide-react';
+import heroDoctor from '../assets/hero-doctor.png';
 
 const Home = () => {
   const [openFaq, setOpenFaq] = useState(0);
@@ -63,8 +64,8 @@ const Home = () => {
 
           <div className="w-full rounded-[2.5rem] overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] relative bg-gradient-to-b from-[#F0F5F9] to-[#E3EAF2] flex justify-center pt-10 md:pt-16 border border-white/80 transition-all duration-700 ease-out hover:shadow-[0_40px_80px_-15px_rgba(0,0,0,0.15)]">
             <img 
-              src="https://health-website-static.vercel.app/assets/pngwing.com.png" 
-              alt="Professional Doctor" 
+              src={heroDoctor} 
+              alt="Professional Healthcare Team" 
               className="w-full h-auto max-h-[450px] md:max-h-[600px] lg:max-h-[700px] object-contain object-bottom drop-shadow-2xl transform hover:scale-[1.02] transition-transform duration-700 ease-out"
             />
           </div>
